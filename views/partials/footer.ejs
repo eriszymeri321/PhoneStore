@@ -5,7 +5,31 @@
       <div class="container">
         <div class="footer-bar">Phone Store &bull; Mobile shop for the database project</div>
       </div>
+      <nav class="mobile-bottom-nav" aria-label="Navigimi kryesor">
+        <div class="mobile-bottom-nav__menu" id="mobile-menu" data-mobile-menu hidden>
+          <a href="/">Dyqani</a>
+          <% if (currentUser && currentUser.role === 'admin') { %>
+            <a href="/admin/orders">Porositë</a>
+            <a href="/phones/create">Shto produkt</a>
+          <% } %>
+          <% if (currentUser) { %>
+            <span class="mobile-bottom-nav__greeting">Përshëndetje, <%= currentUser.name %></span>
+            <form method="post" action="/logout"><button type="submit">Dil</button></form>
+          <% } else { %>
+            <a href="/login">Hyr</a>
+            <a href="/register">Regjistrohu</a>
+          <% } %>
+        </div>
+        <div class="mobile-bottom-nav__bar">
+          <button class="mobile-bottom-nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-mobile-menu-toggle>
+            <span class="mobile-bottom-nav__hamburger" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>Menyja</span>
+          </button>
+          <a class="mobile-bottom-nav__item" href="/" aria-label="Dyqani"><span aria-hidden="true">⌂</span><small>Dyqani</small></a>
+          <a class="mobile-bottom-nav__item" href="/cart" aria-label="Shporta"><span aria-hidden="true">🛒</span><small>Shporta <b data-cart-count>0</b></small></a>
+        </div>
+      </nav>
     </footer>
-    <script src="/js/cart.js?v=3" defer></script>
+    <script src="/js/cart.js?v=4" defer></script>
   </body>
 </html>

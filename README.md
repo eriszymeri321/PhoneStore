@@ -37,3 +37,24 @@ The Express server handles incoming requests and routes them appropriately. Cont
    ```bash
    npm install
    npm start
+   ```
+
+5. Open `http://localhost:3000` in a browser.
+
+Do not commit `.env` to GitHub. For production, configure `NODE_ENV`, `ADMIN_EMAIL`, a unique `ADMIN_PASSWORD`, and the database connection variables.
+
+## Deploying to Railway
+
+The app starts with `npm start` and uses the host-provided `PORT`. Configure `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, and `DB_NAME` from the Railway MySQL service variables `MYSQLHOST`, `MYSQLPORT`, `MYSQLUSER`, `MYSQLPASSWORD`, and `MYSQLDATABASE`. Import `database.sql` into the hosted database once before starting the app.
+
+## Project Structure
+
+```text
+config/       MySQL connection
+controllers/  Authentication and store logic
+models/       Database queries
+routes/       Application routes
+views/        EJS pages
+public/       Browser CSS and JavaScript
+database.sql  Schema and initial products
+```

@@ -17,7 +17,7 @@
       <div class="container-fluid px-0">
         <div class="header-inner">
           <a class="brand-mark" href="/" aria-label="Phone Store, faqja kryesore"><span class="brand-mark__icon">P</span><span>phone<span>store</span><small>TECH THAT MOVES YOU</small></span></a>
-          <nav class="category-nav" aria-label="Kategoritë">
+          <nav class="category-nav desktop-category-nav" aria-label="Kategoritë">
             <div class="nav-items">
               <a href="/" class="nav-link">Dyqani</a>
               <% if (currentUser && currentUser.role === 'admin') { %><a href="/admin/orders" class="nav-link">Porositë</a><a href="/phones/create" class="nav-link">Shto produkt</a><% } %>
@@ -54,6 +54,13 @@
         </div>
       </div>
     </header>
+
+    <nav class="mobile-category-nav" aria-label="Kategoritë">
+      <div class="mobile-category-nav__inner">
+        <a href="/" class="nav-link">Dyqani</a>
+        <% if (currentUser && currentUser.role === 'admin') { %><a href="/admin/orders" class="nav-link">Porositë</a><a href="/phones/create" class="nav-link">Shto produkt</a><% } %>
+      </div>
+    </nav>
 
     <main class="site-main">
       <div class="container page-shell">
