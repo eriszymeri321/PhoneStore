@@ -1,6 +1,38 @@
 (() => {
   const KEY = 'phone-store-cart';
   const COOKIE_KEY = 'phone_store_cart=';
+  const headerMenuToggle = document.querySelector('[data-header-menu-toggle]');
+  const headerMenu = document.querySelector('[data-header-menu]');
+  if (headerMenuToggle && headerMenu) {
+    const mobileViewport = window.matchMedia('(max-width: 600px)');
+    const setHeaderMenuOpen = (isOpen) => {
+      headerMenu.classList.toggle('is-open', isOpen);
+      document.body.classList.toggle('menu-open', isOpen && mobileViewport.matches);
+      headerMenuToggle.setAttribute('aria-expanded', String(isOpen));
+      headerMenuToggle.setAttribute('aria-label', isOpen ? 'Mbyll menynë' : 'Hap menynë');
+    };
+    headerMenuToggle.addEventListener('click', () => {
+      setHeaderMenuOpen(!headerMenu.classList.contains('is-open'));
+    });
+    headerMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setHeaderMenuOpen(false));
+    });
+    document.addEventListener('pointerdown', (event) => {
+      if (mobileViewport.matches && !headerMenu.contains(event.target) && !headerMenuToggle.contains(event.target)) {
+        setHeaderMenuOpen(false);
+      }
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && headerMenu.classList.contains('is-open')) {
+        setHeaderMenuOpen(false);
+        headerMenuToggle.focus();
+      }
+    });
+    mobileViewport.addEventListener('change', (event) => {
+      if (!event.matches) setHeaderMenuOpen(false);
+    });
+  }
+
   const menuToggle = document.querySelector('[data-mobile-menu-toggle]');
   const mobileMenu = document.querySelector('[data-mobile-menu]');
   if (menuToggle && mobileMenu) {

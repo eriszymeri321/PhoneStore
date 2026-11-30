@@ -10,13 +10,13 @@
       integrity="sha384-ENjdO4Dr2bkBIFxQpeoYz1FQ7757q2Qe1rZ+3mZQZ6V9zzTtmI3UksdQRVvoxMfoo"
       crossorigin="anonymous"
     />
-    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/style.css?v=16" />
   </head>
   <body>
     <header class="site-header">
       <div class="container-fluid px-0">
         <div class="header-inner">
-          <a class="brand-mark" href="/" aria-label="Phone Store, faqja kryesore"><span class="brand-mark__icon">P</span><span>phone<span>store</span><small>TECH THAT MOVES YOU</small></span></a>
+          <a class="brand-mark" href="/" aria-label="Phone Store, faqja kryesore"><img class="brand-mark__logo" src="/images/phonestore-logo.svg?v=2" alt="" /></a>
           <nav class="category-nav desktop-category-nav" aria-label="Kategoritë">
             <div class="nav-items">
               <a href="/" class="nav-link">Dyqani</a>
@@ -24,7 +24,26 @@
             </div>
           </nav>
 
-          <div class="header-utilities">
+          <button
+            class="header-menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="header-utilities"
+            aria-label="Hap menynë"
+            data-header-menu-toggle
+          >
+            <span class="header-menu-toggle__icon" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>Menyja</span>
+          </button>
+
+          <div class="header-utilities" id="header-utilities" data-header-menu>
+            <nav class="header-mobile-links" aria-label="Kategoritë">
+              <a href="/">Dyqani</a>
+              <% if (currentUser && currentUser.role === 'admin') { %>
+                <a href="/admin/orders">Porositë</a>
+                <a href="/phones/create">Shto produkt</a>
+              <% } %>
+            </nav>
             <form method="get" action="/" class="header-search" role="search">
               <input
                 type="search"
@@ -54,13 +73,6 @@
         </div>
       </div>
     </header>
-
-    <nav class="mobile-category-nav" aria-label="Kategoritë">
-      <div class="mobile-category-nav__inner">
-        <a href="/" class="nav-link">Dyqani</a>
-        <% if (currentUser && currentUser.role === 'admin') { %><a href="/admin/orders" class="nav-link">Porositë</a><a href="/phones/create" class="nav-link">Shto produkt</a><% } %>
-      </div>
-    </nav>
 
     <main class="site-main">
       <div class="container page-shell">

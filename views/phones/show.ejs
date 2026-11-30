@@ -44,6 +44,15 @@
         <% } %>
       </dl>
 
+      <% if (!currentUser || currentUser.role === 'user') { %>
+        <div class="detail-actions">
+          <button type="button" class="btn btn-cart" data-add-to-cart
+            data-id="<%= phone.id %>" data-name="<%= phone.name %>"
+            data-price="<%= phone.price %>" data-capacity="<%= phone.capacity %>"
+            data-color="<%= phone.color %>" data-image="<%= phone.image_url || '' %>">Shto në shportë</button>
+        </div>
+      <% } %>
+
       <% if (currentUser && currentUser.role === 'admin') { %>
         <div class="detail-actions">
           <a href="/phones/<%= phone.id %>/edit" class="btn btn-update">Përditëso</a>
